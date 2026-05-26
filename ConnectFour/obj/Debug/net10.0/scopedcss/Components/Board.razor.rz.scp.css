@@ -1,23 +1,23 @@
 /* ==========================================
-   ESTILOS GLOBAIS
+   LIMPEZA GLOBAL
    ========================================== */
 div[b-2hsj6j6moh] {
     position: relative;
 }
 
 /* ==========================================
-   NAVEGAÇÃO (BOTÕES)
+   NAVEGAÇÃO (ALINHAMENTO PERFEITO SEM QUEBRAR)
    ========================================== */
 nav[b-2hsj6j6moh] {
-    top: 4em;
+    display: flex;
     width: 30em;
-    display: inline-flex;
-    flex-direction: row;
-    margin-left: 10px;
+    box-sizing: border-box;
+    padding-left: 10px;
+    gap: 0.5em; /* O SEGREDO AQUI: Cria um espaço exato entre cada setinha */
 }
 
 nav span[b-2hsj6j6moh] {
-    width: 4em;
+    width: 7em; /* Mantemos 4em para continuar alinhado com os buracos */
     text-align: center;
     cursor: pointer;
     font-size: 1em;
@@ -25,64 +25,52 @@ nav span[b-2hsj6j6moh] {
 
 /* ==========================================
    TABULEIRO PRINCIPAL
-   (REMOVIDO O Z-INDEX: -5 QUE CAUSAVA O BUG)
    ========================================== */
 div.board[b-2hsj6j6moh] {
     margin-top: 1em;
-    flex-wrap: wrap;
     width: 30em;
     height: 24em;
-    overflow: hidden;
     display: inline-flex;
-    flex-direction: row;
     flex-wrap: wrap;
-    row-gap: 0;
-    pointer-events: none;
-    border-left: 10px solid var(--board-bg);
+    background-color: var(--board-bg);
+    border-left: 10px solid var(--board-bg); /* ADICIONE ESTA LINHA */
 }
 
 /* ==========================================
-   CÉLULAS DO TABULEIRO
+   OS BURACOS (Círculos brancos)
    ========================================== */
 span.container[b-2hsj6j6moh] {
     width: 4em;
     height: 4em;
-    margin: 0;
-    padding: 4px;
-    overflow: hidden;
-    background-color: transparent;
     position: relative;
-    z-index: -2;
-    pointer-events: none;
 }
 
-/* Buraco perfurado (Fica na frente da peça) */
 .container span[b-2hsj6j6moh] {
     width: 3.5em;
     height: 3.5em;
     border-radius: 50%;
-    box-shadow: 0 0 0 3em var(--board-bg);
-    left: 0;
+    background-color: white;
+    box-shadow: inset 0 4px 8px rgba(0, 0, 0, 0.4);
     position: absolute;
-    display: block;
-    z-index: 5; 
-    pointer-events: none;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1; /* Camada 1: O buraco */
 }
 
 /* ==========================================
    PEÇAS DOS JOGADORES
-   (Fica ENTRE o fundo e o buraco, z-index: 1)
    ========================================== */
 .player1[b-2hsj6j6moh], 
 .player2[b-2hsj6j6moh] {
     width: 3.5em;
     height: 3.5em;
     border-radius: 50%;
-    left: 0;
-    top: 0;
     position: absolute;
-    display: block;
-    z-index: 1; /* CORREÇÃO FINAL: Fica na frente do fundo, mas atrás do buraco */
+    top: 0;
+    left: 0;
+    z-index: 2; /* Camada 2: A peça fica na frente do buraco */
+    box-shadow: inset 0 -4px 8px rgba(0, 0, 0, 0.4), inset 0 4px 8px rgba(255, 255, 255, 0.2);
 }
 
 .player1[b-2hsj6j6moh] {
@@ -90,7 +78,6 @@ span.container[b-2hsj6j6moh] {
     animation-timing-function: cubic-bezier(.5, .05, 1, .5);
     animation-iteration-count: 1;
     animation-fill-mode: forwards;
-    box-shadow: 0 0 0 4px var(--player1);
 }
 
 .player2[b-2hsj6j6moh] {
@@ -98,68 +85,67 @@ span.container[b-2hsj6j6moh] {
     animation-timing-function: cubic-bezier(.5, .05, 1, .5);
     animation-iteration-count: 1;
     animation-fill-mode: forwards;
-    box-shadow: 0 0 0 4px var(--player2);
 }
 
 /* ==========================================
-   POSIÇÃO DAS COLUNAS
+   POSIÇÃO DAS COLUNAS (AJUSTE FINAL DE CENTRALIZAÇÃO)
    ========================================== */
-.col0[b-2hsj6j6moh] { left: calc(0em + 9px); }
-.col1[b-2hsj6j6moh] { left: calc(4em + 9px); }
-.col2[b-2hsj6j6moh] { left: calc(8em + 9px); }
-.col3[b-2hsj6j6moh] { left: calc(12em + 9px); }
-.col4[b-2hsj6j6moh] { left: calc(16em + 9px); }
-.col5[b-2hsj6j6moh] { left: calc(20em + 9px); }
-.col6[b-2hsj6j6moh] { left: calc(24em + 9px); }
+/* ==========================================
+   POSIÇÃO DAS COLUNAS (ALINHADO EXATAMENTE NOS BURACOS BRANCOS)
+   ========================================== */
+.col0[b-2hsj6j6moh] { left: calc(-0.5em + 14px); }
+.col1[b-2hsj6j6moh] { left: calc(3.7em + 14px); }
+.col2[b-2hsj6j6moh] { left: calc(7.9em + 14px); }
+.col3[b-2hsj6j6moh] { left: calc(12em + 15px); }
+.col4[b-2hsj6j6moh] { left: calc(16.2em + 15px); }
+.col5[b-2hsj6j6moh] { left: calc(20.4em + 15px); }
+.col6[b-2hsj6j6moh] { left: calc(24.5em + 16px); }
 
 /* ==========================================
-   ANIMAÇÕES
+   ANIMAÇÕES (Mapeamento exato Linha 0 até 5)
    ========================================== */
-.drop1[b-2hsj6j6moh] { animation-duration: 1s; animation-name: drop1-b-2hsj6j6moh; }
-.drop2[b-2hsj6j6moh] { animation-duration: 1.5s; animation-name: drop2-b-2hsj6j6moh; }
-.drop3[b-2hsj6j6moh] { animation-duration: 1.6s; animation-name: drop3-b-2hsj6j6moh; }
-.drop4[b-2hsj6j6moh] { animation-duration: 1.7s; animation-name: drop4-b-2hsj6j6moh; }
-.drop5[b-2hsj6j6moh] { animation-duration: 1.8s; animation-name: drop5-b-2hsj6j6moh; }
-.drop6[b-2hsj6j6moh] { animation-duration: 1.9s; animation-name: drop6-b-2hsj6j6moh; }
+.drop0[b-2hsj6j6moh] { animation-duration: 0.8s; animation-name: drop0-b-2hsj6j6moh; }
+.drop1[b-2hsj6j6moh] { animation-duration: 0.9s; animation-name: drop1-b-2hsj6j6moh; }
+.drop2[b-2hsj6j6moh] { animation-duration: 1.0s; animation-name: drop2-b-2hsj6j6moh; }
+.drop3[b-2hsj6j6moh] { animation-duration: 1.1s; animation-name: drop3-b-2hsj6j6moh; }
+.drop4[b-2hsj6j6moh] { animation-duration: 1.2s; animation-name: drop4-b-2hsj6j6moh; }
+.drop5[b-2hsj6j6moh] { animation-duration: 1.3s; animation-name: drop5-b-2hsj6j6moh; }
+
+/* ==========================================
+   KEYFRAMES (Cálculo exato: Linha * 4em + 0.25em centralização)
+   ========================================== */
+@keyframes drop0-b-2hsj6j6moh {
+    100%, 75%, 90%, 97% { transform: translateY(0.25em); }
+    80% { transform: translateY(-0.2em); }
+    95% { transform: translateY(0.1em); }
+}
 
 @keyframes drop1-b-2hsj6j6moh {
-    100%, 75%, 90%, 97% { transform: translateY(1.27em); }
-    80% { transform: translateY(.4em); }
-    95% { transform: translateY(.8em); }
-    99% { transform: translateY(1em); }
+    100%, 75%, 90%, 97% { transform: translateY(4.25em); }
+    80% { transform: translateY(3.8em); }
+    95% { transform: translateY(4.1em); }
 }
 
 @keyframes drop2-b-2hsj6j6moh {
-    100%, 75%, 90%, 97% { transform: translateY(5.27em); }
-    80% { transform: translateY(3.8em); }
-    95% { transform: translateY(4.6em); }
-    99% { transform: translateY(4.9em); }
+    100%, 75%, 90%, 97% { transform: translateY(8.25em); }
+    80% { transform: translateY(7.8em); }
+    95% { transform: translateY(8.1em); }
 }
 
 @keyframes drop3-b-2hsj6j6moh {
-    100%, 75%, 90%, 97% { transform: translateY(9.27em); }
-    80% { transform: translateY(7.2em); }
-    95% { transform: translateY(8.3em); }
-    99% { transform: translateY(8.8em); }
+    100%, 75%, 90%, 97% { transform: translateY(12.25em); }
+    80% { transform: translateY(11.8em); }
+    95% { transform: translateY(12.1em); }
 }
 
 @keyframes drop4-b-2hsj6j6moh {
-    100%, 75%, 90%, 97% { transform: translateY(13.27em); }
-    80% { transform: translateY(10.6em); }
-    95% { transform: translateY(12em); }
-    99% { transform: translateY(12.7em); }
+    100%, 75%, 90%, 97% { transform: translateY(16.25em); }
+    80% { transform: translateY(15.8em); }
+    95% { transform: translateY(16.1em); }
 }
 
 @keyframes drop5-b-2hsj6j6moh {
-    100%, 75%, 90%, 97% { transform: translateY(17.27em); }
-    80% { transform: translateY(14em); }
-    95% { transform: translateY(15.7em); }
-    99% { transform: translateY(16.5em); }
-}
-
-@keyframes drop6-b-2hsj6j6moh {
-    100%, 75%, 90%, 97% { transform: translateY(21.27em); }
-    80% { transform: translateY(17.4em); }
-    95% { transform: translateY(19.4em); }
-    99% { transform: translateY(20.4em); }
+    100%, 75%, 90%, 97% { transform: translateY(20.25em); }
+    80% { transform: translateY(19.8em); }
+    95% { transform: translateY(20.1em); }
 }

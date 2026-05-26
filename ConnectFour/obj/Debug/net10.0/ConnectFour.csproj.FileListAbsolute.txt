@@ -81,6 +81,7 @@ C:\Programação\Four_game\ConnectFour\obj\Debug\net10.0\ConnectFour.pdb
 C:\Programação\Four_game\ConnectFour\obj\Debug\net10.0\ConnectFour.genruntimeconfig.cache
 C:\Programação\Four_game\ConnectFour\obj\Debug\net10.0\ref\ConnectFour.dll
 C:\Programação\Four_game\ConnectFour\obj\Debug\net10.0\scopedcss\Components\Board.razor.rz.scp.css
+C:\Programação\Four_game\ConnectFour\obj\Debug\net10.0\ConnectFour.sourcelink.json
 C:\Programação\Four_game\ConnectFour\obj\Debug\net10.0\compressed\qi7cxb8na1-{0}-5ipweew5fc-5ipweew5fc.gz
-C:\Programação\Four_game\ConnectFour\obj\Debug\net10.0\compressed\8t7ubqbmk6-{0}-4sypin1q3m-4sypin1q3m.gz
-C:\Programação\Four_game\ConnectFour\obj\Debug\net10.0\compressed\qps0edvuu1-{0}-4sypin1q3m-4sypin1q3m.gz
+C:\Programação\Four_game\ConnectFour\obj\Debug\net10.0\compressed\8t7ubqbmk6-{0}-mtgati2tg5-mtgati2tg5.gz
+C:\Programação\Four_game\ConnectFour\obj\Debug\net10.0\compressed\qps0edvuu1-{0}-mtgati2tg5-mtgati2tg5.gz

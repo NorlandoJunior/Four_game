@@ -64,15 +64,17 @@
         State.ResetBoard();
     }
 
-    private void PlayPiece(byte col)
+        private void PlayPiece(byte col)
     {
         errorMessage = string.Empty;
 
         try
         {
-            var player = State.PlayerTurn;
+
+            var player = (int)State.PlayerTurn; 
             var turn = State.CurrentTurn;
             var landingRow = State.PlayPiece(col);
+            
             pieces[turn] = $"player{player} col{col} drop{landingRow}";
         }
         catch (ArgumentException ex)
